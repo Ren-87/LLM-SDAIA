@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: heba-blood-donation
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false        # paste the key in the Render dashboard, never here
+      - key: PYTHON_VERSION
+        value: 3.12.11
+      - key: TZ
+        value: Asia/Riyadh
+      - key: GRADIO_ANALYTICS_ENABLED
+        value: "False"
