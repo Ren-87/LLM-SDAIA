@@ -21,9 +21,9 @@ HEBA is the AI assistant of a Smart Blood Donation System, built as a software e
 
 ## 💬 See it in action
 
-<p align="center"><img src="assets/chat.png" width="720" alt="HEBA answers one question with its source and declines another"></p>
+<p align="center"><img src="assets/chat.png" alt="Three HEBA chats: a Saudi dialect question and an English question answered with sources, and an off-topic question declined"></p>
 
-The first question has an answer in the sources, so HEBA cites it. The second asks about cost, which the sources don't cover, so HEBA declines instead of guessing. <sub>Screenshots were taken in backup mode.</sub>
+The first two questions have answers in the sources, so HEBA cites them. A pizza recipe isn't in there, so HEBA declines instead of guessing. <sub>The images show real answers from the live demo.</sub>
 
 **Try asking:**
 
@@ -36,7 +36,7 @@ The first question has an answer in the sources, so HEBA cites it. The second as
 
 ## 🔍 Look inside its head
 
-<p align="center"><img src="assets/inspector.png" width="820" alt="The RAG Inspector shows the path from question to decision"></p>
+<p align="center"><img src="assets/inspector.png" alt="The RAG Inspector shows the path from question to decision"></p>
 
 The **RAG Inspector** follows every question from start to finish: what the search found, which engine found it, which checks passed, and what the question cost.
 
