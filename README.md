@@ -173,4 +173,11 @@ To fit in a small server, this version uses Gemini embeddings instead of the loc
 
 ---
 
-<p align="center">Made with 🩸 for a graduation project. <b>One donation can help someone in need.</b></p>
+<p align="center">
+  Made with 🩸 by <b>Renad AlAli</b><br>
+  Built during the LLM course at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a> as part of a graduation project.
+</p>
+
+<p align="center"><b>One donation can help someone in need.</b></p>
+
+<p align="center"><sub>© 2026 Renad AlAli. All rights reserved.</sub></p>
