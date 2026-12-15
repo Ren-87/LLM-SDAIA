@@ -8,6 +8,11 @@
   <img src="https://img.shields.io/badge/Arabic_%2B_English-9E1B32" alt="Arabic and English">
 </p>
 
+<p align="center">
+  <a href="https://heba-blood-donation.onrender.com"><img src="https://img.shields.io/badge/%E2%96%B6%20Live%20Demo-Open%20HEBA-0b7257?style=for-the-badge" alt="Live Demo: open HEBA" height="40"></a>
+  <br><sub>Free hosting sleeps when idle, so the first visit can take about a minute.</sub>
+</p>
+
 You got a tattoo last month. Can you donate blood?
 
 A chatbot can sound confident and still be wrong. **HEBA gives you the answer, the source, and proof that the two match.** If it can't find proof, it tells you so.

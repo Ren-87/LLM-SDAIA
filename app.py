@@ -5,6 +5,7 @@
 import os, re, math, json, time, html
 from typing import Literal
 import numpy as np
+import httpx
 from pydantic import BaseModel, Field, ValidationError
 
 try:
@@ -305,19 +306,30 @@ class CharEmbedder:
         return v / (np.linalg.norm(v) or 1)
 
 class GeminiEmbedder:
-    """Semantic search through the Gemini API, so the server does not need to load a local model."""
+    """Semantic search through the native Gemini API, so the server does not need to load a local model."""
+    URL = BASE_URL.replace("openai/", "") + "models/{}:batchEmbedContents"
     def __init__(self, model):
         self.name = model
-    def embed(self, texts):
-        res = client.embeddings.create(model=self.name, input=texts)
-        if len(res.data) != len(texts):
-            raise ValueError("unexpected number of embeddings")
-        v = np.array([d.embedding for d in sorted(res.data, key=lambda d: d.index)], dtype=np.float32)
+    def embed(self, texts, kind):
+        name = f"models/{self.name}"
+        if self.name == "gemini-embedding-001":      # this model takes a task type
+            extra = {"taskType": "RETRIEVAL_DOCUMENT" if kind == "doc" else "RETRIEVAL_QUERY"}
+        else:                                        # newer models take the task as a text prefix
+            extra = {}
+            prefix = "title: none | text: " if kind == "doc" else "task: search result | query: "
+            texts = [prefix + t for t in texts]
+        body = {"requests": [{"model": name, "content": {"parts": [{"text": t}]}, **extra} for t in texts]}
+        res = httpx.post(self.URL.format(self.name), json=body, headers={"x-goog-api-key": API_KEY}, timeout=20)
+        if res.status_code != 200:
+            raise RuntimeError(f"HTTP {res.status_code}: {res.text[:200]}")
+        v = np.array([e["values"] for e in res.json()["embeddings"]], dtype=np.float32)
+        if len(v) != len(texts):
+            raise RuntimeError(f"expected {len(texts)} embeddings, got {len(v)}")
         return v / np.linalg.norm(v, axis=1, keepdims=True)
     def fit(self, texts):
-        return np.vstack([self.embed(texts[i:i + 16]) for i in range(0, len(texts), 16)])
+        return np.vstack([self.embed(texts[i:i + 16], "doc") for i in range(0, len(texts), 16)])
     def query(self, text):
-        return self.embed([text])[0]
+        return self.embed([text], "query")[0]
 
 search_text = [f"{CHUNKS[r].heading}. {CHUNKS[r].text} {CHUNKS[r].keywords}" for r in ACTIVE]
 bm25 = BM25([tokenize(t, keep_stop=False) for t in search_text])
@@ -328,15 +340,20 @@ def build_index():
             e = GeminiEmbedder(model)
             return e, e.fit(search_text)
         except Exception as err:
-            print("Embedding model failed:", model, type(err).__name__)
+            print("Embedding model failed:", model, "|", err, flush=True)
     e = CharEmbedder()
     return e, e.fit(search_text)
 
 embedder, DOC_VECS = build_index()
-print("Vector search:", embedder.name, DOC_VECS.shape)
+LAST_BUILD = time.time()
+print("Vector search:", embedder.name, DOC_VECS.shape, flush=True)
 
 def vector_scores(question):
     """If the embedding request fails, the question is answered with keyword search only."""
+    global embedder, DOC_VECS, LAST_BUILD
+    if client and isinstance(embedder, CharEmbedder) and time.time() - LAST_BUILD > 120:
+        LAST_BUILD = time.time()                     # semantic search failed earlier, so try it again
+        embedder, DOC_VECS = build_index()
     try:
         return DOC_VECS @ embedder.query(question)
     except Exception as err:
