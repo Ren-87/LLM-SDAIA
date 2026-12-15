@@ -17,7 +17,7 @@ You got a tattoo last month. Can you donate blood?
 
 A chatbot can sound confident and still be wrong. **HEBA gives you the answer, the source, and proof that the two match.** If it can't find proof, it tells you so.
 
-HEBA is the AI assistant of a Smart Blood Donation System, built as a software engineering graduation project.
+HEBA is an AI assistant for smart blood donation, built as a project for the LLM Engineering program at SDAIA Academy.
 
 ## 💬 See it in action
 
@@ -175,7 +175,7 @@ To fit in a small server, this version uses Gemini embeddings instead of the loc
 
 <p align="center">
   Made with 🩸 by <b>Renad AlAli</b><br>
-  Built during the LLM course at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a> as part of a graduation project.
+  Built for the LLM Engineering program at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a>.
 </p>
 
 <p align="center"><b>One donation can help someone in need.</b></p>
