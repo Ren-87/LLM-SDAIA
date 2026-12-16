@@ -197,7 +197,8 @@ To fit in a small server, this version uses Gemini embeddings instead of the loc
 
 <p align="center">
   Made with 🩸 by <b>Renad AlAli</b><br>
-  Built for the LLM Engineering program at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a>.
+  Built for the LLM Engineering program at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a>.<br>
+  Instructor: <b>Latifa Al-Abdulmuhsin</b>
 </p>
 
 <p align="center"><sub>© 2026 Renad AlAli. All rights reserved.</sub></p>

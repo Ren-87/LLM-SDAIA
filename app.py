@@ -1728,6 +1728,7 @@ with gr.Blocks(title="HEBA | Smart Blood Donation AI") as demo:
     gr.HTML("""
     <footer class="eng-footer" dir="rtl">
       <b>HEBA Smart Blood Donation System</b> · نموذج عرض آلية الاسترجاع الهجين والتحقق الصارم من المراجع
+      <br>بإشراف المدربة <bdi><b>Latifa Al-Abdulmuhsin</b></bdi>، أكاديمية سدايا
     </footer>
     """)
 
