@@ -10,7 +10,14 @@
 
 <p align="center">
   <a href="https://heba-blood-donation.onrender.com"><img src="https://img.shields.io/badge/%E2%96%B6%20Live%20Demo-Open%20HEBA-0b7257?style=for-the-badge" alt="Live Demo: open HEBA" height="40"></a>
-  <br><sub>Free hosting sleeps when idle, so the first visit can take about a minute.</sub>
+</p>
+
+<p align="center">
+  ⏳ <b>First visit?</b> The demo may take about a minute to wake up. Please keep the page open.
+</p>
+
+<p align="center" dir="rtl">
+  ⏳ <b>أول مرة تفتح الرابط؟</b> قد يستغرق حوالي دقيقة، لا تغلق الصفحة.
 </p>
 
 You got a tattoo last month. Can you donate blood?
