@@ -20,6 +20,10 @@
   ⏳ <b>أول مرة تفتح الرابط؟</b> قد يستغرق حوالي دقيقة، لا تغلق الصفحة.
 </p>
 
+<p align="center">
+  📊 <a href="HEBA_Presentation.pptx"><b>Project presentation</b></a> (5 slides, PowerPoint)
+</p>
+
 You got a tattoo last month. Can you donate blood?
 
 A chatbot can sound confident and still be wrong. **HEBA gives you the answer, the source, and proof that the two match.** If it can't find proof, it tells you so.
