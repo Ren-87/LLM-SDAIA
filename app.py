@@ -105,7 +105,23 @@ HEADINGS_EN = {
     "P05.4": "Red cell compatibility: A positive", "P05.5": "Red cell compatibility: B negative", "P05.6": "Red cell compatibility: B positive",
     "P05.7": "Red cell compatibility: AB negative", "P05.8": "Red cell compatibility: AB positive", "P05.9": "Important note on compatibility",
 }
-assert set(HEADINGS_EN) == set(CHUNKS) and set(SOURCES_EN) == set(SOURCES)
+# English search words for each passage, so keyword search also works for English questions.
+KEYWORDS_EN = {
+    "P01.1": "meaning definition voluntary procedure", "P01.2": "kinds whole platelets plasma red cells",
+    "P01.3": "why important benefit help patients surgery accident cancer", "P01.4": "quantity volume ml liter drawn collected",
+    "P01.5": "safe risk disease needle catch transmit", "P01.6": "replace recovery weak fluids cells days",
+    "P01.7": "process procedure stages registration questionnaire exam", "P02.1": "eligible requirements conditions criteria age old weight kg years",
+    "P02.2": "haemoglobin required minimum women men", "P02.3": "duration interval wait again often frequency weeks second next",
+    "P02.4": "prepare preparation eat drink food water sleep breakfast", "P02.5": "rest care exercise sport leave drink snack",
+    "P02.6": "dizzy faint lightheaded bleed needle arm", "P02.7": "cold flu fever sore throat sick ill infection",
+    "P02.8": "tattoo piercing ear months", "P02.9": "surgery operation surgical minor major",
+    "P02.10": "travel abroad trip malaria dengue zika mosquito", "P02.11": "pregnant birth delivery nursing mother breastfeed",
+    "P02.12": "medication drug pills treatment medicine", "P02.13": "group groups universal eight positive negative",
+    "P03.1": "fasting fast iftar month", "P03.2": "prevented banned hiv aids hepatitis anemia diabetes insulin heart under 18 disease",
+    "P04.1": "center centre location place nearest appointment app sehhaty", "P05.9": "plasma lab test crossmatch transfusion",
+    **{f"P05.{i}": "type group give receive recipient whom" for i in range(1, 9)},
+}
+assert set(HEADINGS_EN) == set(KEYWORDS_EN) == set(CHUNKS) and set(SOURCES_EN) == set(SOURCES)
 
 def question_lang(text):
     """English only if the question has an English word and no Arabic letters, so "O+" inside Arabic text stays Arabic."""
@@ -334,6 +350,31 @@ class GeminiEmbedder:
 search_text = [f"{CHUNKS[r].heading}. {CHUNKS[r].text} {CHUNKS[r].keywords}" for r in ACTIVE]
 bm25 = BM25([tokenize(t, keep_stop=False) for t in search_text])
 
+# English questions have their own keyword index. Arabic search is not affected.
+STOP_EN = set("""a an the is are am was were be been do does did can could will would should shall may might must have has had i me my you your
+we our they them their he she it its this that these those what which who how when where if so of in on at to for from with by and or not no
+much many long get got there any about after before between during while into than then please tell need want blood""".split())
+
+def tokenize_en(text):
+    text = re.sub(r"(?<![a-z])(ab|a|b|o)\s*(\+|-(?![a-z])|positive|negative)",
+                  lambda m: f"{m[1]}{'pos' if m[2] in ('+', 'positive') else 'neg'} ", text.lower())
+    words = []
+    for w in re.findall(r"[a-z0-9]+", text):
+        if w in STOP_EN or w.startswith(("donat", "donor")):   # these appear in almost every passage
+            continue
+        for s in ("ings", "ing", "ies", "es", "ed", "s", "y", "e"):
+            if w.endswith(s) and len(w) - len(s) >= 3:
+                w = w[:-len(s)]; break
+        words.append(w)
+    return words
+
+bm25_en = BM25([tokenize_en(f"{HEADINGS_EN[r]} {KEYWORDS_EN[r]}") for r in ACTIVE])
+
+def keyword_scores(question):
+    if question_lang(question) == "en":
+        return bm25_en.scores(tokenize_en(question))
+    return bm25.scores(tokenize(question, keep_stop=False))
+
 def build_index():
     for model in EMBED_MODELS if client else []:
         try:
@@ -365,7 +406,7 @@ def ranked(scores, n=10):
     return [(ACTIVE[i], float(scores[i])) for i in order if scores[i] > 0]
 
 def retrieve(question):
-    kw  = ranked(bm25.scores(tokenize(question, keep_stop=False)))
+    kw  = ranked(keyword_scores(question))
     vec = ranked(vector_scores(question))
     rrf = {}
     for results in (kw, vec):
@@ -1498,7 +1539,7 @@ def usage_html(r):
 
 def build_inspector_html(r):
     found, checks, ok = r["found"], r["checks"], r["accepted"]
-    tokens = tokenize(r["question"], keep_stop=False)
+    tokens = tokenize_en(r["question"]) if r["lang"] == "en" else tokenize(r["question"], keep_stop=False)
     rank = {key: {ref: i for i, (ref, _) in enumerate(found[key], 1)} for key in ("bm25", "vector")}
     top = lambda key: f'<bdi class="mono">{E(found[key][0][0])}</bdi>' if found[key] else "لا نتائج"
     passed = sum(checks.values())

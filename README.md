@@ -93,6 +93,8 @@ These are small, hand-written tests and some were used for tuning, so treat them
 | Vector | 0.83 | 0.96 | 0.89 |
 | **Hybrid** | **0.87** | **0.96** | **0.92** |
 
+English questions use a separate list of English keywords for BM25, because the passages are in Arabic. On 24 English questions, BM25 alone put the right passage first in 23 and in the top 4 in all 24. The same author wrote the keywords and the questions, so expect lower scores on new wording. The table above covers Arabic questions only.
+
 In backup mode, HEBA handled 22 of 29 questions correctly and declined 7 that it could have answered. Live tests ran on 16 December 2026. Cost uses paid-tier prices checked on the same day.
 
 </details>
