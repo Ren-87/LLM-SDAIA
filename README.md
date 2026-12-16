@@ -82,6 +82,8 @@ One "no" and the answer is blocked.
 
 These are small, hand-written tests and some were used for tuning, so treat them as a promising start, not final proof.
 
+<p align="center"><img src="assets/usage.png" alt="Each question uses about 690 tokens and costs an estimated $0.000465. Input is 7,448 of 8,971 tokens, while output makes up most of the cost"></p>
+
 <details>
 <summary><b>Full retrieval results</b></summary>
 
