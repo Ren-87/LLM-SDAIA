@@ -77,7 +77,8 @@ One "no" and the answer is blocked.
 | Right passage in the top 4 results | **96%** of 23 questions |
 | Wrong answers in backup mode | **0** of 29 questions |
 | Time for a new answer | about **1 to 6 seconds** |
-| Estimated cost | about **$0.0004** per question |
+| Tokens | about **690** per question |
+| Estimated cost | about **$0.0005** per question |
 
 These are small, hand-written tests and some were used for tuning, so treat them as a promising start, not final proof.
 
@@ -91,6 +92,23 @@ These are small, hand-written tests and some were used for tuning, so treat them
 | **Hybrid** | **0.87** | **0.96** | **0.92** |
 
 In backup mode, HEBA handled 22 of 29 questions correctly and declined 7 that it could have answered. Live tests ran on 16 December 2026. Cost uses paid-tier prices checked on the same day.
+
+</details>
+
+<details>
+<summary><b>Token usage and cost</b></summary>
+
+Measured on the live demo over 13 Gemini requests with Gemini 3.5 Flash-Lite:
+
+| | Total | Average per request |
+|---|---|---|
+| Input tokens | 7,448 | 573 |
+| Output tokens | 1,523 | 117 |
+| Thinking tokens | 0 | 0 |
+| **All tokens** | **8,971** | **690** |
+| **Estimated cost** | **$0.006042** | **$0.000465** |
+
+Prices used: $0.30 per million input tokens and $2.50 per million output tokens. Embedding calls for the search step are not included. The demo runs on the free tier, so these are estimates of the paid price, not charges.
 
 </details>
 
@@ -178,5 +196,6 @@ To fit in a small server, this version uses Gemini embeddings instead of the loc
   Built for the LLM Engineering program at <a href="https://github.com/SDAIAAcademy">SDAIA Academy</a>.
 </p>
 
+<p align="center"><b>One donation can help someone in need.</b></p>
 
 <p align="center"><sub>© 2026 Renad AlAli. All rights reserved.</sub></p>
